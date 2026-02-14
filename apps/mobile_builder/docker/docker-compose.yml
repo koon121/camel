@@ -1,0 +1,37 @@
+# Mobile Builder — Full Stack Deployment
+# Deploy on Hostinger VPS or any Docker-capable server
+#
+# Usage:
+#   cp ../backend/.env.example .env
+#   # Edit .env with your OPENAI_API_KEY
+#   docker compose up -d
+
+version: "3.8"
+
+services:
+  mobile-builder:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.backend
+    ports:
+      - "8000:8000"
+    volumes:
+      # Mount Docker socket so the backend can manage project containers
+      - /var/run/docker.sock:/var/run/docker.sock
+      # Persist projects across restarts
+      - mobile_builder_projects:/tmp/mobile_builder_projects
+    env_file:
+      - .env
+    environment:
+      - DOCKER_HOST=unix:///var/run/docker.sock
+      - PROJECTS_DIR=/tmp/mobile_builder_projects
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+          cpus: "1.0"
+
+volumes:
+  mobile_builder_projects:
+    driver: local

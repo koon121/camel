@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0d1117">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>بنّاء — Mobile Builder</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app">
+
+    <!-- ── Header ──────────────────────────────────────────────── -->
+    <header class="header">
+      <div class="header-title">
+        <span class="logo">🏗️</span>
+        <span>بنّاء</span>
+      </div>
+      <div class="header-actions">
+        <button class="header-btn" id="lang-toggle-btn" onclick="setLanguage(getLang() === 'ar' ? 'en' : 'ar')">
+          EN / ع
+        </button>
+      </div>
+    </header>
+
+    <!-- ── Tab Content ─────────────────────────────────────────── -->
+    <main class="tab-content">
+
+      <!-- Terminal Panel -->
+      <div id="panel-terminal" class="tab-panel active">
+        <div class="terminal-container">
+          <div class="terminal-output" id="terminal-output"></div>
+          <div class="terminal-input-row">
+            <span class="terminal-prompt">$</span>
+            <input
+              type="text"
+              class="terminal-input"
+              id="terminal-input"
+              data-i18n-placeholder="terminal_placeholder"
+              placeholder="اكتب أمراً... (مثال: project create my-app)"
+              autocomplete="off"
+              autocorrect="off"
+              autocapitalize="off"
+              spellcheck="false"
+            >
+          </div>
+        </div>
+      </div>
+
+      <!-- Browser Panel -->
+      <div id="panel-browser" class="tab-panel">
+        <div class="browser-container">
+          <div class="browser-toolbar">
+            <select class="browser-select" id="browser-project-select">
+              <option value="" data-i18n="browser_select">اختر مشروعاً</option>
+            </select>
+            <input
+              type="text"
+              class="browser-url-input"
+              id="browser-url"
+              data-i18n-placeholder="browser_url_placeholder"
+              placeholder="رابط المعاينة"
+            >
+            <button class="browser-btn" id="browser-refresh-btn" data-i18n="browser_refresh">تحديث</button>
+          </div>
+          <div class="browser-iframe-wrapper">
+            <iframe
+              class="browser-iframe"
+              id="browser-iframe"
+              sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+            ></iframe>
+            <div class="browser-status" id="browser-status"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI Panel -->
+      <div id="panel-ai" class="tab-panel">
+        <div class="ai-container">
+          <div class="ai-header">
+            <span class="ai-title" data-i18n="ai_title">المساعد الذكي — بنّاء</span>
+            <select class="ai-mode-select" id="ai-mode">
+              <option value="generate" data-i18n="ai_generate">كتابة كود</option>
+              <option value="summarize" data-i18n="ai_summarize">تلخيص</option>
+              <option value="explain" data-i18n="ai_explain">شرح كود</option>
+            </select>
+          </div>
+          <div class="ai-output" id="ai-output"></div>
+          <div class="ai-input-row">
+            <textarea
+              class="ai-input"
+              id="ai-input"
+              rows="1"
+              data-i18n-placeholder="ai_placeholder"
+              placeholder="اسأل بنّاء... (تلخيص، كتابة كود، شرح)"
+            ></textarea>
+            <button class="ai-send-btn" id="ai-send-btn" data-i18n="send">إرسال</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Settings Panel -->
+      <div id="panel-settings" class="tab-panel">
+        <div class="settings-container">
+          <h2 style="color: var(--accent); margin-bottom: 16px;" data-i18n="settings_title">الإعدادات</h2>
+
+          <div class="settings-group">
+            <label class="settings-label" data-i18n="settings_language">اللغة</label>
+            <select class="settings-select" id="settings-lang">
+              <option value="ar">العربية</option>
+              <option value="en">English</option>
+            </select>
+          </div>
+
+          <div class="settings-group">
+            <label class="settings-label" data-i18n="settings_server">عنوان الخادم</label>
+            <input
+              type="text"
+              class="settings-input"
+              id="settings-server"
+              placeholder="http://localhost:8000"
+            >
+          </div>
+
+          <div class="settings-group">
+            <label class="settings-label">API Status</label>
+            <div id="settings-status" style="color: var(--text-secondary); font-size: 13px;">
+              Checking...
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- ── Bottom Navigation ───────────────────────────────────── -->
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-tab="terminal">
+        <span class="nav-icon">&gt;_</span>
+        <span class="nav-label" data-i18n="nav_terminal">الطرفية</span>
+      </button>
+      <button class="nav-btn" data-tab="browser">
+        <span class="nav-icon">&#9741;</span>
+        <span class="nav-label" data-i18n="nav_browser">المتصفح</span>
+      </button>
+      <button class="nav-btn" data-tab="ai">
+        <span class="nav-icon">&#9733;</span>
+        <span class="nav-label" data-i18n="nav_ai">المساعد</span>
+      </button>
+      <button class="nav-btn" data-tab="settings">
+        <span class="nav-icon">&#9881;</span>
+        <span class="nav-label" data-i18n="nav_settings">الإعدادات</span>
+      </button>
+    </nav>
+
+  </div>
+
+  <!-- Scripts (order matters) -->
+  <script src="js/i18n.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/terminal.js"></script>
+  <script src="js/browser.js"></script>
+  <script src="js/ai.js"></script>
+</body>
+</html>
