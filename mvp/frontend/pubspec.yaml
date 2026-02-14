@@ -1,0 +1,18 @@
+name: builder_mvp
+description: Mobile browser + terminal for full-stack projects
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  webview_flutter: ^4.8.0
+  http: ^1.2.1
+
+flutter:
+  uses-material-design: true

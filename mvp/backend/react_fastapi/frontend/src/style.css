@@ -1,0 +1,25 @@
+body {
+  font-family: system-ui, sans-serif;
+  margin: 0;
+  padding: 2rem;
+  background: #0b1120;
+  color: #f1f5f9;
+}
+
+.app {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.controls {
+  display: flex;
+  gap: 0.5rem;
+}
+
+pre {
+  background: #020617;
+  padding: 1rem;
+  border-radius: 8px;
+  min-height: 150px;
+  overflow: auto;
+}

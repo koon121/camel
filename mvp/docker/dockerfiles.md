@@ -1,0 +1,3 @@
+- `backend/Dockerfile`: FastAPI API
+- `backend/docker-compose.yml`: Deploy API with mounted projects & docker socket
+- `backend/react_fastapi/frontend/backend Dockerfiles`: template runtime images
