@@ -1,0 +1,47 @@
+name: mobile_browser_mvp
+description: A mobile browser MVP with terminal and WebView
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  # UI
+  cupertino_icons: ^1.0.2
+
+  # WebView
+  webview_flutter: ^4.4.2
+
+  # HTTP
+  http: ^1.1.0
+
+  # State Management
+  provider: ^6.1.1
+
+  # Terminal/Console
+  xterm: ^3.5.0
+
+  # Internationalization
+  intl: ^0.18.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+
+flutter:
+  uses-material-design: true
+
+  # Add fonts for Arabic support
+  fonts:
+    - family: NotoSansArabic
+      fonts:
+        - asset: assets/fonts/NotoSansArabic-Regular.ttf
+        - asset: assets/fonts/NotoSansArabic-Bold.ttf
+          weight: 700

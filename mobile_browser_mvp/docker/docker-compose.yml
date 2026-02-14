@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ../backend
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ../templates:/app/templates
+      - /tmp/projects:/tmp/projects
+    restart: unless-stopped
+    networks:
+      - mvp_network
+
+networks:
+  mvp_network:
+    driver: bridge
