@@ -1,0 +1,30 @@
+[0;1;32m●[0m nginx.service - A high performance web server and a reverse proxy server
+     Loaded: loaded (]8;;file://srv1360625/usr/lib/systemd/system/nginx.service/usr/lib/systemd/system/nginx.service]8;;; [0;1;32menabled[0m; preset: [0;1;32menabled[0m)
+     Active: [0;1;32mactive (running)[0m since Sat 2026-04-04 20:01:21 UTC; 17h ago
+       Docs: ]8;;man:nginx(8)man:nginx(8)]8;;
+    Process: 14052 ExecReload=/usr/sbin/nginx -g daemon on; master_process on; -s reload (code=exited, status=0/SUCCESS)
+   Main PID: 4270 (nginx)
+      Tasks: 9 (limit: 38467)
+     Memory: 9.2M (peak: 21.8M)
+        CPU: 1.546s
+     CGroup: /system.slice/nginx.service
+             ├─[0;38;5;245m 4270 "nginx: master process /usr/sbin/nginx -g daemon on; master_process on;"[0m
+             ├─[0;38;5;245m14190 "nginx: worker process"[0m
+             ├─[0;38;5;245m14191 "nginx: worker process"[0m
+             ├─[0;38;5;245m14192 "nginx: worker process"[0m
+             ├─[0;38;5;245m14193 "nginx: worker process"[0m
+             ├─[0;38;5;245m14194 "nginx: worker process"[0m
+             ├─[0;38;5;245m14195 "nginx: worker process"[0m
+             ├─[0;38;5;245m14196 "nginx: worker process"[0m
+             └─[0;38;5;245m14197 "nginx: worker process"[0m
+
+Apr 04 20:58:02 srv1360625 nginx[5397]: 2026/04/04 20:58:02 [warn] 5397#5397: conflicting server name "www.fixsa.online" on 0.0.0.0:80, ignored
+Apr 04 20:58:02 srv1360625 nginx[5397]: 2026/04/04 20:58:02 [notice] 5397#5397: signal process started
+Apr 04 20:58:02 srv1360625 systemd[1]: Reloaded nginx.service - A high performance web server and a reverse proxy server.
+Apr 05 13:51:00 srv1360625 systemd[1]: Reloading nginx.service - A high performance web server and a reverse proxy server...
+Apr 05 13:51:00 srv1360625 nginx[14052]: 2026/04/05 13:51:00 [warn] 14052#14052: conflicting server name "fixsa.online" on 0.0.0.0:443, ignored
+Apr 05 13:51:00 srv1360625 nginx[14052]: 2026/04/05 13:51:00 [warn] 14052#14052: conflicting server name "fixsa.online" on 0.0.0.0:80, ignored
+Apr 05 13:51:00 srv1360625 nginx[14052]: 2026/04/05 13:51:00 [warn] 14052#14052: conflicting server name "fixsa.online" on 0.0.0.0:80, ignored
+Apr 05 13:51:00 srv1360625 nginx[14052]: 2026/04/05 13:51:00 [warn] 14052#14052: conflicting server name "www.fixsa.online" on 0.0.0.0:80, ignored
+Apr 05 13:51:00 srv1360625 nginx[14052]: 2026/04/05 13:51:00 [notice] 14052#14052: signal process started
+Apr 05 13:51:00 srv1360625 systemd[1]: Reloaded nginx.service - A high performance web server and a reverse proxy server.

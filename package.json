@@ -1,0 +1,13 @@
+{
+  "name": "halawa-store",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "concurrently \"cd server && npm run dev\" \"cd client && npm run dev\"",
+    "build": "cd client && npm run build",
+    "install:all": "npm install && cd client && npm install && cd ../server && npm install",
+    "seed": "cd server && npx ts-node src/db/seed.ts"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.0"
+  }
+}
